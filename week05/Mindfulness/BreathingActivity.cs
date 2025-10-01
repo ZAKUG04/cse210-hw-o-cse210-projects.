@@ -1,4 +1,12 @@
-public BreathingActivity() : base("Breathing", "This activity will help you relax by guiding your breathing.", 30)
+public class BreathingActivity : Activity
 {
-    // 
+    public BreathingActivity() : base("Breathing", "This activity helps you relax.", 30)
+    {
+        // vacío
+    }
+
+    public void Run()
+    { 
+        
+    }
 }
