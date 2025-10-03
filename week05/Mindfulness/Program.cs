@@ -7,13 +7,13 @@ class Program
         bool running = true;
         while (running)
         {
-            Console.WriteLine("Menu Options:");
+            Console.WriteLine("\nMenu Options:");
             Console.WriteLine("1. Start Breathing Activity");
             Console.WriteLine("2. Start Reflecting Activity");
             Console.WriteLine("3. Start Listing Activity");
             Console.WriteLine("4. Quit");
             Console.Write("Select a choice from the menu: ");
-            
+
             string choice = Console.ReadLine();
 
             switch (choice)
@@ -32,6 +32,10 @@ class Program
                     break;
                 case "4":
                     running = false;
+                    Console.WriteLine("Program finished. Bye bye.");
+                    break;
+                default:
+                    Console.WriteLine("Not a valid option, try again.");
                     break;
             }
         }
