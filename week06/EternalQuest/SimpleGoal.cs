@@ -9,10 +9,17 @@ public class SimpleGoal : Goal
     {
         _isComplete = false;
     }
-
-    public override void RecordEvent()
+    public override int RecordEvent()
     {
-        /////
+        if (!_isComplete)
+        {
+            _isComplete = true;
+            return _points;
+        }
+        else
+        {
+            return 0;
+        }
     }
 
     public override bool IsComplete()
@@ -20,9 +27,13 @@ public class SimpleGoal : Goal
         return _isComplete;
     }
 
+    public override string GetDetailsString()
+    {
+        string mark = _isComplete ? "[X]" : "[ ]";
+        return $"{mark} {_shortName} ({_description})";
+    }
     public override string GetStringRepresentation()
     {
-        // Return a string for saving
-        return "";
+        return $"Simple:{_shortName}|{_description}|{_points}|{_isComplete}";
     }
 }

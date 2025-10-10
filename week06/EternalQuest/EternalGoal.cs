@@ -5,20 +5,21 @@ public class EternalGoal : Goal
     public EternalGoal(string shortName, string description, int points) : base(shortName, description, points)
     {
     }
-
-    public override void RecordEvent()
+    public override int RecordEvent()
     {
-        ///////Add points each time but never complete
+        return _points;
     }
-
     public override bool IsComplete()
     {
         return false;
     }
+    public override string GetDetailsString()
+    {
+        return $"[ ] {_shortName} ({_description}) -- (Eternal)";
+    }
 
     public override string GetStringRepresentation()
     {
-        /////////Return a string for saving
-        return "";
+        return $"Eternal:{_shortName}|{_description}|{_points}";
     }
 }

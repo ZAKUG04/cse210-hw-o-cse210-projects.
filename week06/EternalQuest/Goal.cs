@@ -6,6 +6,10 @@ public abstract class Goal
     protected string _description;
     protected int _points;
 
+    public string ShortName => _shortName;   
+    public string Description => _description;
+    public int Points => _points;
+
     public Goal(string shortName, string description, int points)
     {
         _shortName = shortName;
@@ -13,7 +17,7 @@ public abstract class Goal
         _points = points;
     }
 
-    public abstract void RecordEvent();
+    public abstract int RecordEvent();
     public abstract bool IsComplete();
     public virtual string GetDetailsString()
     {

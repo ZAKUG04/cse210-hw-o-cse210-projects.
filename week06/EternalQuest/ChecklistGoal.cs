@@ -13,9 +13,24 @@ public class ChecklistGoal : Goal
         _bonus = bonus;
     }
 
-    public override void RecordEvent()
+    public override int RecordEvent()
     {
-       ///////add 
+        if (_amountCompleted < _target)
+        {
+            _amountCompleted++;
+            int awarded = _points;
+
+            if (_amountCompleted >= _target)
+            {
+                awarded += _bonus;
+            }
+
+            return awarded;
+        }
+        else
+        {
+            return 0;
+        }
     }
 
     public override bool IsComplete()
@@ -25,12 +40,12 @@ public class ChecklistGoal : Goal
 
     public override string GetDetailsString()
     {
-        return $"[ ] {_shortName} ({_description}) -- Currently completed: {_amountCompleted}/{_target}";
+        string mark = IsComplete() ? "[X]" : "[ ]";
+        return $"{mark} {_shortName} ({_description}) -- Completed {_amountCompleted}/{_target}";
     }
 
     public override string GetStringRepresentation()
     {
-        //add
-        return "";
+        return $"Checklist:{_shortName}|{_description}|{_points}|{_amountCompleted}|{_target}|{_bonus}";
     }
 }
